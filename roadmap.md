@@ -1,0 +1,3 @@
+- [x] Build and verify the responsive portfolio sections and navigation.
+- [x] Save contact submissions securely and verify one end-to-end form submission.
+- [x] Run the relevant tests, check preview diagnostics, and commit the finished changes.
