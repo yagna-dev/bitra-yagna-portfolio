@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import emailjs from "@emailjs/browser";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -207,12 +208,11 @@ function SocialLinks({ compact = false }: { compact?: boolean }) {
 }
 
 export function PortfolioPage() {
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [form, setForm] = useState<ContactFormState>(emptyContactForm);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<ContactField, string>>>({});
   const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
-  const submitContact = useServerFn(submitContactSubmission);
-
   function updateField(field: ContactField, value: string) {
     setForm((current) => ({ ...current, [field]: value }));
     setFieldErrors((current) => {
@@ -244,7 +244,16 @@ export function PortfolioPage() {
     setSubmissionState("sending");
 
     try {
-      await submitContact({ data: parsed.data });
+      await emailjs.send(
+        "service_a7g07sc",      // e.g. "service_xxxxxxx"
+        "template_axdhcaf",
+        {
+          from_name: parsed.data.name,
+          from_email: parsed.data.email,
+          message: parsed.data.message,
+        },
+        "VexsZMYCkDl8deXc1"       // e.g. "xxxxxxxxxxxxxxx"
+      );
       setForm(emptyContactForm);
       setSubmissionState("success");
     } catch {
@@ -386,16 +395,15 @@ export function PortfolioPage() {
                   strokeWidth="4"
                 />
               </svg>
-              <div
-                aria-label="BYN profile avatar placeholder"
-                className="absolute inset-[18%] grid place-items-center overflow-hidden rounded-full border-8 border-background bg-muted shadow-sm"
-                role="img"
+            <div
+                aria-label="Bitra Yagna Narayana profile photo"
+                className="absolute inset-[18%] overflow-hidden rounded-full border-8 border-background bg-muted shadow-sm"
               >
-                <div className="absolute inset-0 bg-portfolio-orange-soft" />
-                <div className="relative grid size-[70%] place-items-center rounded-full border border-border bg-card">
-                  <span className="font-display text-4xl font-semibold text-foreground sm:text-5xl">BYN</span>
-                  <span className="absolute bottom-[18%] h-1 w-9 rounded-full bg-portfolio-orange" />
-                </div>
+                <img
+                  src="https://i.postimg.cc/0jRq1mD4/Whats-App-Image-2026-12-01-at-4-06-29-PM.jpg"
+                  alt="Bitra Yagna Narayana"
+                  className="h-full w-full object-cover object-center"
+                />
               </div>
               <div className="absolute bottom-[15%] left-0 flex items-center gap-2 rounded-sm bg-foreground px-4 py-3 text-background shadow-lg">
                 <MapPin aria-hidden="true" className="text-portfolio-orange" size={17} />
